@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#2a1f1f">
+  <title>Lick Lab</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>🤘 Lick Lab</h1>
+
+    <nav class="tabs">
+      <button type="button" class="tab active" data-mode="caged">CAGED</button>
+      <button type="button" class="tab" data-mode="metal">Metal</button>
+      <button type="button" class="tab" data-mode="blues">Blues</button>
+      <button type="button" class="tab" data-mode="rock">Rock</button>
+    </nav>
+
+    <!-- Settings: each block only shows in the modes named in data-for -->
+    <div class="settings" data-for="metal blues rock">
+      <label><input type="checkbox" id="slow"> Half speed</label>
+    </div>
+    <div class="settings" data-for="caged">
+      <label>Mode
+        <select id="caged-view">
+          <option value="explore">Explore</option>
+          <option value="quiz">Quiz</option>
+        </select>
+      </label>
+      <span id="caged-explore-settings">
+        <label>Key
+          <select id="caged-key">
+            <option value="0">C</option><option value="1">C#</option><option value="2">D</option>
+            <option value="3">D#</option><option value="4">E</option><option value="5">F</option>
+            <option value="6">F#</option><option value="7">G</option><option value="8">G#</option>
+            <option value="9">A</option><option value="10">A#</option><option value="11">B</option>
+          </select>
+        </label>
+        <label>Shape
+          <select id="caged-shape">
+            <option value="C">C</option><option value="A">A</option><option value="G">G</option>
+            <option value="E">E</option><option value="D">D</option><option value="All">All</option>
+          </select>
+        </label>
+      </span>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="play" class="big">▶ Play</button>
+      <button type="button" id="next" class="big">Next ➜</button>
+    </div>
+    <p id="feedback" aria-live="polite">Tap Play to hear a lick</p>
+
+    <!-- CAGED: shape shown on a 15-fret board -->
+    <div data-for="caged">
+      <p id="caged-info" class="entry"></p>
+      <div class="fretboard-wrap"><div id="caged-board" class="fretboard"></div></div>
+      <div id="answers-box"><div id="answers" class="answers five"></div></div>
+      <details class="help">
+        <summary>How CAGED works</summary>
+        <p>Every major chord can be played using five shapes taken from the open C, A, G, E and D chords, moved up the neck.
+           For any key they link together in the order C → A → G → E → D, then repeat an octave higher.
+           Each shape shares notes with the next one, so learning where the root (R) sits in each shape lets you find
+           the chord anywhere on the neck. R = root, 3 = major third, 5 = fifth.</p>
+        <p>Try this: pick a key, play each shape on your guitar as you tap Next, then choose <b>All</b> to see how they join up.</p>
+      </details>
+    </div>
+
+    <!-- Licks: listen, play along, reveal the tab -->
+    <div data-for="metal blues rock">
+      <p id="riff-name" class="entry"></p>
+      <pre id="riff-tab" class="tab-view" hidden></pre>
+      <p class="legend">h hammer-on · p pull-off · / \ slide · b bend · ~ vibrato · PM palm mute</p>
+      <div class="row"><button type="button" id="reveal">Show tab</button></div>
+      <div class="row">
+        <button type="button" id="got-it">✅ Got it</button>
+        <button type="button" id="not-yet">❌ Not yet</button>
+      </div>
+    </div>
+
+    <p id="score"></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

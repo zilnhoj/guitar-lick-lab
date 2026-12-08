@@ -1,0 +1,60 @@
+:root { --bg:#2a1f1f; --panel:#3b2b2b; --accent:#8a3b2e; --wood:#3a2f22; --text:#f2f2e9; --root:#d9a441; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system, system-ui, sans-serif;
+  padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+}
+main { max-width:480px; margin:0 auto; padding-top:16px; text-align:center; }
+button {
+  font:inherit; color:var(--text); background:var(--panel);
+  border:0; border-radius:12px; padding:14px;
+  -webkit-tap-highlight-color:transparent;
+}
+.controls { display:flex; gap:6px; margin-bottom:16px; }
+.controls button { flex:1; }
+.tabs { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-bottom:16px; }
+.tabs button { padding:10px 2px; font-size:0.9rem; }
+.tab.active, .primary { background:var(--accent); }
+.big { font-size:1.2rem; padding:18px; background:var(--accent); }
+.settings { margin-bottom:12px; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center; }
+select {
+  font:inherit; color:var(--text); background:var(--panel);
+  border:0; border-radius:8px; padding:8px; margin-left:6px;
+}
+input[type=checkbox] { width:20px; height:20px; vertical-align:middle; margin-right:6px; }
+.answers { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.answers.five { grid-template-columns:repeat(5, 1fr); }
+.answers.five .answer { padding:14px 2px; font-size:0.85rem; }
+.answer.correct { background:#2f7d32 !important; }
+.answer.wrong { background:#a33333; }
+#answers-box { margin-bottom:12px; }
+#feedback { min-height:1.5em; font-size:1.1rem; }
+.row { display:flex; gap:8px; margin-top:12px; }
+.row button { flex:1; }
+.entry { font-size:1.05rem; min-height:1.5em; }
+
+/* Fretboard: scrolls sideways on narrow screens */
+.fretboard-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; padding-bottom:4px; margin-bottom:12px; }
+.fretboard { display:grid; gap:3px; }
+.fb-label { font-size:0.8rem; opacity:0.6; display:flex; align-items:center; justify-content:center; }
+.fb-label.marker { opacity:1; font-weight:bold; }
+.fret { padding:0; height:34px; border-radius:6px; background:var(--wood); font-size:0.85rem; font-weight:bold; }
+.fret.open { background:var(--panel); }
+.fret.dot { background:var(--accent); }
+.fret.root { background:var(--root); }
+.fret.muted { opacity:0.6; }
+.fret.hit { background:#c4604c; }
+
+/* Help text */
+.help { text-align:left; background:var(--panel); border-radius:12px; padding:10px 14px; margin-bottom:12px; }
+.help summary { cursor:pointer; font-weight:bold; }
+.help p { line-height:1.4; font-size:0.95rem; }
+
+/* Lick tab */
+.tab-view {
+  text-align:left; background:var(--panel); padding:12px; border-radius:12px;
+  overflow-x:auto; font-size:0.9rem; line-height:1.3;
+}
+.legend { font-size:0.8rem; opacity:0.7; }
